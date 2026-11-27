@@ -9,7 +9,7 @@ msgid "plugins.generic.canonicalUrl.name"
 msgstr "URL canónica"
 
 msgid "plugins.generic.canonicalUrl.description"
-msgstr "Añade un único enlace canónico a cada página visible para los lectores, de modo que las direcciones alternativas de un mismo contenido (URL de galeradas, con o sin index.php, parámetros de seguimiento, id o ruta URL personalizada) no sean tratadas como páginas duplicadas por los buscadores. Las páginas de artículo y de galerada lo envían además como cabecera HTTP Link; las páginas de error no llevan ninguno. Las páginas de poco contenido (resultados de búsqueda, acceso, formularios de usuario, notificaciones) reciben noindex en su lugar. En los sitios OJS 3.5 multilingües, las alternativas de idioma (hreflang) apuntan a las mismas direcciones canónicas. También limpia el mapa del sitio de la revista: se eliminan las direcciones del visor de galeradas (copias del artículo), acceso, registro, búsqueda y /issue/current; los artículos y los números reciben su fecha real de última modificación, y el mapa se guarda en caché. Cada función se puede desactivar por revista en los ajustes del módulo."
+msgstr "Añade una única dirección canónica a cada página de lectura, deja fuera de los buscadores las páginas de poco contenido (búsqueda, acceso) y limpia y guarda en caché el mapa del sitio de la revista."
 
 msgid "plugins.generic.canonicalUrl.settings.intro"
 msgstr "Ajustes de esta revista. Los valores predeterminados (todo activado) son la configuración recomendada para Google y Google Scholar."

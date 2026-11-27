@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\DB;
 use PKP\core\Core;
 use PKP\core\JSONMessage;
 use PKP\core\PKPPageRouter;
+use PKP\facades\Locale;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\AjaxModal;
 use PKP\plugins\GenericPlugin;
@@ -40,6 +41,12 @@ use PKP\submission\PKPSubmission;
 
 class CanonicalUrlPlugin extends GenericPlugin
 {
+    /** This plugin's locale keys start with this */
+    public const LOCALE_PREFIX = 'plugins.generic.canonicalUrl.';
+
+    /** The English fallback is registered once per request */
+    private static bool $_englishFallbackRegistered = false;
+
     /**
      * Settings and their defaults (everything on).
      * When no value is stored, the default applies.
@@ -105,6 +112,8 @@ class CanonicalUrlPlugin extends GenericPlugin
     public function register($category, $path, $mainContextId = null)
     {
         if (parent::register($category, $path, $mainContextId)) {
+            // before the "enabled" check: the plugin list shows the name and description even when off
+            $this->_registerEnglishFallback();
             if ($this->getEnabled($mainContextId)) {
                 // Earliest in the sequence: another plugin's LoadHandler callback may return true and stop
                 // the chain (citationStyleLanguage does on OJS 3.5); this callback always returns false.
@@ -127,6 +136,35 @@ class CanonicalUrlPlugin extends GenericPlugin
             return true;
         }
         return false;
+    }
+
+    /**
+     * English fallback for this plugin's own texts (OJS 3.4/3.5 show ##key## for a missing key).
+     * Only keys with this plugin's prefix are touched. Locale::registerLoader() is not used:
+     * it fails on several 3.4/3.5 releases.
+     */
+    private function _registerEnglishFallback(): void
+    {
+        if (self::$_englishFallbackRegistered) {
+            return;
+        }
+        self::$_englishFallbackRegistered = true;
+        Hook::add('Locale::translate', function (string $hookName, array $args): bool {
+            $value = &$args[0];
+            $key = (string) $args[1];
+            $locale = (string) $args[4];
+            if ($locale === 'en' || strpos($key, self::LOCALE_PREFIX) !== 0) {
+                return Hook::CONTINUE;
+            }
+            $english = $args[3] === null
+                ? Locale::get($key, (array) $args[2], 'en')
+                : Locale::choice($key, (int) $args[3], (array) $args[2], 'en');
+            if (strpos($english, '##') === 0) {
+                return Hook::CONTINUE; // not in English either
+            }
+            $value = $english;
+            return Hook::ABORT;
+        });
     }
 
     //
@@ -324,6 +362,7 @@ class CanonicalUrlPlugin extends GenericPlugin
 
             $tagHtml = null;
             if ($tag) {
+                // tara-yoksay: S03 (printing the canonical link is this plugin's job; the rule is for themes)
                 $tagHtml = '<link rel="canonical" href="' . htmlspecialchars($url, ENT_QUOTES) . '"/>';
                 $templateMgr->addHeader('canonicalUrl', $tagHtml);
             }
@@ -332,6 +371,7 @@ class CanonicalUrlPlugin extends GenericPlugin
             // (seen at crawl time, without rendering). Download endpoints
             // (article/download) display no template, so they never get it.
             if ($link && $page === 'article' && $op === 'view' && $this->_linkSent === null && !headers_sent()) {
+                // tara-yoksay: S03 (printing the canonical link is this plugin's job; the rule is for themes)
                 $this->_linkSent = 'Link: <' . $this->_headerUrl($url) . '>; rel="canonical"';
                 header($this->_linkSent, false);
             }

@@ -12,7 +12,9 @@ tema dosyası değiştirmez, OJS güncellemelerinde kaybolmaz.
 | `canonicalUrl-ojs3.4-3.5-<sürüm>.tar.gz` | OJS 3.4 ve 3.5 | OJS 3.4.0.3 ve 3.4.0.10, PHP 8.2 (3.4.0.10 ayrıca PHP 8.1); OJS 3.5.0.1 ve 3.5.0.3, PHP 8.2 |
 
 Diğer 3.3.0.x, 3.4.0.x ve 3.5.0.x sürümlerinde de çalışması beklenir, ama denenmedi. İki paket birbirinin yerine
-kullanılamaz: OJS 3.3 paketi OJS 3.4 ve 3.5'te yüklenmez; tersi de geçerlidir.
+kullanılamaz: OJS 3.3 paketi OJS 3.4 ve 3.5'te hiçbir şey yapmaz; tersi de geçerlidir (eklenti listesinde "Canonical URL
+(OJS 3.3 package)" ya da "Canonical URL (wrong package)" görünür, site etkilenmez). 1.x sürümleri OJS 3.3 için,
+2.x sürümleri OJS 3.4 ve 3.5 içindir.
 
 ## Site haritası
 
@@ -100,12 +102,14 @@ temizleyin (`cache/fc-*.php`, `cache/t_compile/*`; OJS 3.5'te ayrıca `cache/opc
 
 ### OJS'i 3.3'ten 3.4 ya da 3.5'e yükseltirken
 
-OJS 3.3 paketi OJS 3.4 ve 3.5'te yüklenmez. OJS yükseltmesinden sonra `plugins/generic/canonicalUrl` klasöründe hâlâ o
-paket duruyorsa site çalışmaya devam eder, ama eklenti yüklenmez: sayfalarda kanonik etiket olmaz, site haritası OJS'in
-süzülmemiş haritasıdır ve PHP hata günlüğünde eklenti dosyası için `Call to undefined function import()` satırı görünür.
+OJS 3.3 paketi OJS 3.4 ve 3.5'te hiçbir şey yapmaz. OJS yükseltmesinden sonra `plugins/generic/canonicalUrl` klasöründe
+hâlâ o paket duruyorsa site çalışmaya devam eder, ama sayfalarda kanonik etiket olmaz ve site haritası OJS'in süzülmemiş
+haritasıdır; eklenti listesinde "Canonical URL (OJS 3.3 package)" görünür.
 
-1. OJS'i yükselttikten sonra `canonicalUrl-ojs3.4-3.5` paketini kurun (yükleyin ya da `plugins/generic/` içine açın).
-   Eski klasörün üstüne açmak da çalışır; önce eski klasörü silmek, kullanılmayan dosya bırakmaz.
+1. OJS'i yükselttikten sonra `canonicalUrl-ojs3.4-3.5` paketini kurun: eklenti listesinde "Güncelle" ya da
+   `plugins/generic/` içine açma. Eski klasörün üstüne açmak da çalışır; önce eski klasörü silmek, kullanılmayan dosya
+   bırakmaz. (Kasım 2026'dan önceki paketlerde iki hat aynı sürüm numarasını taşıyordu; 1.3.3.0 / 2.0.0.0'dan itibaren
+   OJS 3.4-3.5 paketinin numarası her zaman daha büyüktür, OJS onu yükseltme olarak kabul eder.)
 2. OJS önbelleğini yukarıdaki gibi temizleyin.
 
 Eklenti etkin kalır ve ayarları korunur; ayarlar veritabanında aynı eklenti adıyla durur.

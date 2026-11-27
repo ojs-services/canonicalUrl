@@ -9,7 +9,7 @@ msgid "plugins.generic.canonicalUrl.name"
 msgstr "Kanonik Adres (Canonical URL)"
 
 msgid "plugins.generic.canonicalUrl.description"
-msgstr "Okuyucuya açık her sayfaya tek ve sabit bir kanonik adres etiketi ekler; böylece aynı içeriğe giden farklı adresler (galley bağlantısı, index.php'li/siz biçim, izleme parametreleri, sayısal kimlik ya da özel adres) arama motorlarınca kopya sayfa sayılmaz. Makale ve galley sayfaları bunu ayrıca HTTP Link başlığı olarak gönderir; hata sayfalarına basılmaz. İnce sayfalar (arama sonuçları, giriş, kullanıcı formları, bildirimler) bunun yerine noindex alır. Çok dilli OJS 3.5 sitelerinde dil seçenekleri (hreflang) aynı kanonik adreslere yönlenir. Ayrıca dergi site haritasını temizler: galley görüntüleme adresleri (makalenin kopyası), giriş/kayıt/arama ve /issue/current çıkarılır, makale ve sayılara gerçek son güncelleme tarihi eklenir ve harita önbelleğe alınır. Her özellik eklenti ayarlarından dergi başına kapatılabilir."
+msgstr "Okuyucu sayfalarına tek bir kanonik adres ekler, ince sayfaları (arama, giriş) arama dizinlerinin dışında tutar, dergi site haritasını temizler ve önbelleğe alır."
 
 msgid "plugins.generic.canonicalUrl.settings.intro"
 msgstr "Bu derginin ayarları. Varsayılanlar (hepsi açık), Google ve Google Scholar için önerilen yapılandırmadır."

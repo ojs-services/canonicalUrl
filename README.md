@@ -12,7 +12,9 @@ survives OJS upgrades.
 | `canonicalUrl-ojs3.4-3.5-<version>.tar.gz` | OJS 3.4 and 3.5 | OJS 3.4.0.3 and 3.4.0.10 with PHP 8.2 (3.4.0.10 also with PHP 8.1); OJS 3.5.0.1 and 3.5.0.3 with PHP 8.2 |
 
 Other 3.3.0.x, 3.4.0.x and 3.5.0.x releases are expected to work but were not tested. The two packages are not
-interchangeable: the OJS 3.3 package does not load on OJS 3.4 or 3.5, and the other way round.
+interchangeable: the OJS 3.3 package does nothing on OJS 3.4 or 3.5, and the other way round (the plugin list then
+shows "Canonical URL (OJS 3.3 package)" or "Canonical URL (wrong package)" and the site is not affected). Versions
+1.x are for OJS 3.3, versions 2.x for OJS 3.4 and 3.5.
 
 ## Sitemap
 
@@ -102,12 +104,14 @@ cache (`cache/fc-*.php`, `cache/t_compile/*`; on OJS 3.5 also `cache/opcache/*`)
 
 ### Upgrading OJS from 3.3 to 3.4 or 3.5
 
-The OJS 3.3 package does not load on OJS 3.4 or 3.5. If it is still in `plugins/generic/canonicalUrl` after the OJS
-upgrade, the site keeps working, but the plugin is not loaded: pages have no canonical link, the sitemap is the plain
-OJS sitemap, and the PHP error log shows `Call to undefined function import()` for the plugin file.
+The OJS 3.3 package does nothing on OJS 3.4 or 3.5. If it is still in `plugins/generic/canonicalUrl` after the OJS
+upgrade, the site keeps working, but pages have no canonical link and the sitemap is the plain OJS sitemap; the plugin
+list shows "Canonical URL (OJS 3.3 package)".
 
-1. After upgrading OJS, install the `canonicalUrl-ojs3.4-3.5` package (upload it, or unpack it into `plugins/generic/`).
-   Unpacking over the old folder works; removing the old folder first leaves no unused files behind.
+1. After upgrading OJS, install the `canonicalUrl-ojs3.4-3.5` package: "Upgrade" in the plugin list, or unpack it into
+   `plugins/generic/`. Unpacking over the old folder works; removing the old folder first leaves no unused files behind.
+   (Packages released before November 2026 used the same version number for both lines; from 1.3.3.0 / 2.0.0.0 on,
+   the OJS 3.4-3.5 package always has the higher number, so OJS accepts it as an upgrade.)
 2. Clear the OJS cache as above.
 
 The plugin stays enabled and its settings are kept; they are stored in the database under the same plugin name.
@@ -139,7 +143,8 @@ settings. Opened there, the settings page shows the host name information only.
   sitemap; later requests are answered from the cache. There is one cache file per address the journal is opened
   with (host name; on OJS 3.5 also language), and at most 8 files per journal (or twice the number of journal
   languages, if that is more): the least recently used file is removed first.
-- The plugin's own texts (name, description, settings page) are available in English, Turkish and Spanish.
+- The plugin's own texts (name, description, settings page) are available in English, Turkish and Spanish; in any
+  other interface language they are shown in English.
 - A path blocked in `robots.txt` is never crawled, so search engines do not see its `noindex`.
 - Host name: OJS builds its addresses, and therefore the canonical address, from the host name the site is opened
   with (or from `base_url[<journal>]` when that is set in `config.inc.php`). The plugin does not change the host name.

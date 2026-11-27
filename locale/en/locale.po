@@ -9,7 +9,7 @@ msgid "plugins.generic.canonicalUrl.name"
 msgstr "Canonical URL"
 
 msgid "plugins.generic.canonicalUrl.description"
-msgstr "Adds a single canonical link to every reader-facing page, so that alternate addresses for the same content (galley URLs, with/without index.php, tracking parameters, id vs. custom URL path) are not treated as duplicate pages by search engines. Article and galley pages also send it as an HTTP Link header; error pages get none. Thin pages (search results, login, user forms, notifications) get noindex instead. On multilingual OJS 3.5 sites the language alternates (hreflang) point to the same canonical addresses. It also cleans the journal sitemap: galley viewer addresses (copies of the article), login/register/search and /issue/current are removed, articles and issues get their real last-modified date, and the sitemap is cached. Every feature can be switched off per journal in the plugin settings."
+msgstr "Adds one canonical address to every reader page, keeps thin pages (search, login) out of search indexes, and cleans and caches the journal sitemap."
 
 msgid "plugins.generic.canonicalUrl.settings.intro"
 msgstr "Settings for this journal. The defaults (everything on) are the recommended configuration for Google and Google Scholar."
