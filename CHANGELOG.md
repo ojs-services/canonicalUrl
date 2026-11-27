@@ -1,7 +1,17 @@
 # Changelog
 
-Canonical URL (`canonicalUrl`), an OJS generic plugin. Two packages carry the same version number and behave the same:
-one for OJS 3.3, one for OJS 3.4 and 3.5.
+Canonical URL (`canonicalUrl`), an OJS generic plugin. Two packages behave the same: one for OJS 3.3 (versions 1.x),
+one for OJS 3.4 and 3.5 (versions 2.x). Up to 1.3.2.5 both packages carried the same version number.
+
+## 1.3.3.0 (OJS 3.3) / 2.0.0.0 (OJS 3.4 and 3.5) — 2026-11-27
+- Version numbers per line: the OJS 3.4-3.5 package is now 2.x, so that OJS accepts it as an upgrade of the OJS 3.3
+  package when a site moves from OJS 3.3 to 3.4 or 3.5.
+- `version.xml` names the OJS versions each package is for (`<compatibility>`).
+- A package installed on the wrong OJS version does nothing and says so in the plugin list; the site is not affected.
+- In an interface language without a translation of the plugin, its texts are shown in English instead of `##key##`.
+- OJS 3.3: after an upgrade of the plugin, changed texts are shown at once (the compiled copies of the plugin's own
+  language files are renewed when the files change).
+- Shorter description in the plugin list.
 
 ## 1.3.2.5 — 2026-10-09
 - The sitemap cache keeps at most 8 files per journal (or twice the number of journal languages, if that is more); the

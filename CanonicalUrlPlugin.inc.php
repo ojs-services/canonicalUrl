@@ -29,6 +29,12 @@ use Illuminate\Database\Capsule\Manager as Capsule;
 
 class CanonicalUrlPlugin extends GenericPlugin {
 
+	/** This plugin's locale keys start with this */
+	const LOCALE_PREFIX = 'plugins.generic.canonicalUrl.';
+
+	/** The English fallback is registered once per request */
+	private static $_englishFallbackRegistered = false;
+
 	/**
 	 * Settings and their defaults (everything on).
 	 * When no value is stored, the default applies.
@@ -96,6 +102,9 @@ class CanonicalUrlPlugin extends GenericPlugin {
 	 */
 	function register($category, $path, $mainContextId = null) {
 		if (parent::register($category, $path, $mainContextId)) {
+			// before the "enabled" check: the plugin list shows the name and description even when off
+			$this->_refreshLocaleCache();
+			$this->_registerEnglishFallback();
 			if ($this->getEnabled($mainContextId)) {
 				// Earliest in the sequence: another plugin's LoadHandler callback may return true and stop
 				// the chain; this callback always returns false.
@@ -114,6 +123,54 @@ class CanonicalUrlPlugin extends GenericPlugin {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * English fallback for this plugin's own texts (OJS 3.3 shows ##key## for a missing key).
+	 * Only keys with this plugin's prefix; the English file is read directly, not registered
+	 * for the language, so OJS's own translations are never replaced.
+	 */
+	private function _registerEnglishFallback() {
+		if (self::$_englishFallbackRegistered) return;
+		self::$_englishFallbackRegistered = true;
+		$englishPath = $this->getPluginPath() . '/locale/en_US/locale.po';
+		HookRegistry::register('PKPLocale::translate', function ($hookName, $args) use ($englishPath) {
+			$key = (string) $args[0];
+			$locale = (string) $args[2];
+			$value = &$args[4];
+			if ($locale === 'en_US' || strpos($key, self::LOCALE_PREFIX) !== 0) return false;
+			static $english = null;
+			if ($english === null) $english = new LocaleFile('en_US', $englishPath);
+			$text = $english->isValid() ? $english->translate($key, (array) $args[1]) : null;
+			if ($text === null) return false; // not in English either: stays ##key##
+			$value = $text;
+			return true;
+		});
+	}
+
+	/**
+	 * OJS 3.3 rebuilds its compiled copy of a locale file only when the .po file is newer than
+	 * the copy. Package files carry the time the package was made, so after an upgrade new or
+	 * changed texts could stay old. When this plugin's locale files change (size or time), only
+	 * their own compiled copies are removed.
+	 */
+	private function _refreshLocaleCache() {
+		$dir = $this->getPluginPath() . '/locale';
+		$files = array();
+		foreach ((array) @scandir($dir) as $locale) {
+			// the same path string as Plugin::getLocaleFilename(), hence the same cache name
+			if ($locale !== '.' && $locale !== '..' && is_file("$dir/$locale/locale.po")) $files[] = "$dir/$locale/locale.po";
+		}
+		$signature = '';
+		foreach ($files as $file) $signature .= $file . ':' . filesize($file) . ':' . filemtime($file) . ';';
+		$signature = md5($signature);
+		import('lib.pkp.classes.cache.CacheManager');
+		$cacheDir = CacheManager::getFileCachePath();
+		$marker = $cacheDir . DIRECTORY_SEPARATOR . 'canonicalUrl' . DIRECTORY_SEPARATOR . 'locale-files.txt';
+		if (@file_get_contents($marker) === $signature) return;
+		foreach ($files as $file) @unlink($cacheDir . DIRECTORY_SEPARATOR . 'fc-locale-' . md5($file) . '.php');
+		if (!is_dir(dirname($marker))) @mkdir(dirname($marker), 0775, true);
+		@file_put_contents($marker, $signature);
 	}
 
 	//
@@ -313,6 +370,7 @@ class CanonicalUrlPlugin extends GenericPlugin {
 
 			$tagHtml = null;
 			if ($tag) {
+				// tara-yoksay: S03 (printing the canonical link is this plugin's job; the rule is for themes)
 				$tagHtml = '<link rel="canonical" href="' . htmlspecialchars($url, ENT_QUOTES) . '"/>';
 				$templateMgr->addHeader('canonicalUrl', $tagHtml);
 			}
@@ -320,6 +378,7 @@ class CanonicalUrlPlugin extends GenericPlugin {
 			// Article and galley viewer: the same target as an HTTP header as well.
 			// Download endpoints (article/download) display no template, so they never get it.
 			if ($link && $page === 'article' && $op === 'view' && $this->_linkSent === null && !headers_sent()) {
+				// tara-yoksay: S03 (printing the canonical link is this plugin's job; the rule is for themes)
 				$this->_linkSent = 'Link: <' . $this->_headerUrl($url) . '>; rel="canonical"';
 				header($this->_linkSent, false);
 			}
