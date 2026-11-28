@@ -3,7 +3,7 @@
 Canonical URL (`canonicalUrl`), an OJS generic plugin. Two packages behave the same: one for OJS 3.3 (versions 1.x),
 one for OJS 3.4 and 3.5 (versions 2.x). Up to 1.3.2.5 both packages carried the same version number.
 
-## 1.3.3.0 (OJS 3.3) / 2.0.0.0 (OJS 3.4 and 3.5) — 2026-11-27
+## 1.3.3.1 (OJS 3.3) / 2.0.0.1 (OJS 3.4 and 3.5) — 2026-11-28
 - Version numbers per line: the OJS 3.4-3.5 package is now 2.x, so that OJS accepts it as an upgrade of the OJS 3.3
   package when a site moves from OJS 3.3 to 3.4 or 3.5.
 - `version.xml` names the OJS versions each package is for (`<compatibility>`).
