@@ -110,7 +110,7 @@ list shows "Canonical URL (OJS 3.3 package)".
 
 1. After upgrading OJS, install the `canonicalUrl-ojs3.4-3.5` package: "Upgrade" in the plugin list, or unpack it into
    `plugins/generic/`. Unpacking over the old folder works; removing the old folder first leaves no unused files behind.
-   (Packages released before November 2026 used the same version number for both lines; from 1.3.3.0 / 2.0.0.0 on,
+   (Packages released before November 2026 used the same version number for both lines; from 1.3.3.1 / 2.0.0.1 on,
    the OJS 3.4-3.5 package always has the higher number, so OJS accepts it as an upgrade.)
 2. Clear the OJS cache as above.
 

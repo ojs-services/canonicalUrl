@@ -108,7 +108,7 @@ haritasıdır; eklenti listesinde "Canonical URL (OJS 3.3 package)" görünür.
 
 1. OJS'i yükselttikten sonra `canonicalUrl-ojs3.4-3.5` paketini kurun: eklenti listesinde "Güncelle" ya da
    `plugins/generic/` içine açma. Eski klasörün üstüne açmak da çalışır; önce eski klasörü silmek, kullanılmayan dosya
-   bırakmaz. (Kasım 2026'dan önceki paketlerde iki hat aynı sürüm numarasını taşıyordu; 1.3.3.0 / 2.0.0.0'dan itibaren
+   bırakmaz. (Kasım 2026'dan önceki paketlerde iki hat aynı sürüm numarasını taşıyordu; 1.3.3.1 / 2.0.0.1'den itibaren
    OJS 3.4-3.5 paketinin numarası her zaman daha büyüktür, OJS onu yükseltme olarak kabul eder.)
 2. OJS önbelleğini yukarıdaki gibi temizleyin.
 

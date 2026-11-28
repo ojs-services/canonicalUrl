@@ -40,7 +40,7 @@ if (class_exists('PKP\core\PKPApplication', false)) {
 
 			public function getDescription() {
 				return 'This is the OJS 3.3 package and does nothing on this site. '
-					. 'Choose Upgrade and upload the OJS 3.4-3.5 package (canonicalUrl-ojs3.4-3.5-<version>.tar.gz); '
+					. 'Choose Upgrade and upload the OJS 3.4-3.5 package (canonicalUrl-ojs3.4-3.5-*.tar.gz); '
 					. 'the settings are kept.';
 			}
 		}
